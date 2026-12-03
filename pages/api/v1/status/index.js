@@ -1,6 +1,8 @@
 import database from "/infra/database.js";
 
 async function status(request, response) {
+  console.log(`${request.method} ${request.url}`);
+
   const dbServerVersion = (await database.query("SHOW server_version;")).rows[0]
     .server_version;
   const dbMaxConnections = +(await database.query("SHOW max_connections;"))
