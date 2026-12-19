@@ -42,7 +42,6 @@ export default async function migration(request, response) {
     }
   } catch (error) {
     console.error(error);
-    throw error;
   } finally {
     databaseClient.end();
   }
